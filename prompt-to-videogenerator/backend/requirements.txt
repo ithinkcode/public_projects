@@ -1,0 +1,14 @@
+
+#Python 3.11.9
+
+elevenlabs==2.9.2
+fastapi==0.116.1
+moviepy==2.2.1
+openai==1.98.0
+pillow==11.3.0
+python-dotenv==1.1.1
+python-pptx==1.0.2
+python-multipart==0.0.20
+regex==2025.7.34
+requests==2.32.4
+uvicorn==0.35.0

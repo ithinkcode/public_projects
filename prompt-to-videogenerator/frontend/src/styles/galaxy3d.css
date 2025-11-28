@@ -1,0 +1,373 @@
+/* Galaxy 3D Background Animations and Responsive Floating Elements */
+
+/* Z-Index Hierarchy System */
+.floating-icon,
+.floating-formula,
+.floating-screen,
+.floating-pattern,
+.floating-particle {
+  z-index: 1; /* Background decorative elements */
+}
+
+/* Main content should always be above floating elements */
+.main-content,
+.hero-card,
+.feature-card,
+.stats-section,
+.testimonial-card,
+.input-area,
+button,
+input,
+textarea,
+select,
+.hover\:shadow-2xl,
+.hover\:shadow-xl {
+  position: relative;
+  z-index: 100; /* Interactive elements */
+}
+
+/* Responsive Floating Elements - Desktop First Approach */
+.floating-icon,
+.floating-pattern,
+.floating-particle {
+  opacity: 1;
+  transform-origin: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.floating-formula {
+  opacity: 0.6;
+  transition: all 0.3s ease-in-out;
+}
+
+.floating-screen {
+  opacity: 0.8;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Card Centering */
+.centered-card-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.hero-card,
+.feature-card,
+.testimonial-card {
+  position: relative;
+  z-index: 200;
+  width: 100%;
+}
+
+/* Tablet and below - Scale down and move to safe zones */
+@media (max-width: 1024px) {
+  .floating-icon-large {
+    transform: scale(0.7) !important;
+    opacity: 0.4;
+  }
+  
+  .floating-icon-medium {
+    transform: scale(0.6) !important;
+    opacity: 0.3;
+  }
+  
+  .floating-icon-small {
+    transform: scale(0.5) !important;
+    opacity: 0.2;
+  }
+  
+  .floating-screen {
+    transform: scale(0.6) !important;
+    opacity: 0.3;
+  }
+  
+  .floating-pattern-large {
+    transform: scale(0.7) !important;
+    opacity: 0.08;
+  }
+  
+  .floating-pattern-medium {
+    transform: scale(0.6) !important;
+    opacity: 0.06;
+  }
+  
+  .floating-particle {
+    transform: scale(0.7) !important;
+    opacity: 0.15;
+  }
+  
+  .floating-formula {
+    opacity: 0.3;
+    font-size: 0.8em;
+  }
+  
+  .floating-formula-large {
+    font-size: 1em;
+  }
+  
+  .floating-formula-small {
+    font-size: 0.6em;
+  }
+}
+
+/* Mobile phones - Further reduce and reposition */
+@media (max-width: 768px) {
+  .floating-icon {
+    transform: scale(0.4) !important;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  
+  /* Move elements to extreme edges on mobile */
+  .floating-icon-large {
+    left: -20px !important;
+    top: 10% !important;
+  }
+  
+  .floating-icon-medium {
+    right: -20px !important;
+    top: 20% !important;
+  }
+  
+  .floating-icon-small {
+    left: -15px !important;
+    bottom: 20% !important;
+  }
+  
+  .floating-screen {
+    right: -30px !important;
+    transform: scale(0.3) !important;
+    opacity: 0.1;
+  }
+  
+  .floating-pattern {
+    transform: scale(0.4) !important;
+    opacity: 0.03;
+  }
+  
+  .floating-pattern-large {
+    right: -40px !important;
+    top: 10% !important;
+  }
+  
+  .floating-pattern-medium {
+    right: -35px !important;
+    bottom: 10% !important;
+  }
+  
+  .floating-particle {
+    transform: scale(0.5) !important;
+    opacity: 0.05;
+  }
+  
+  .floating-particle-small {
+    left: -5px !important;
+  }
+  
+  .floating-particle-tiny {
+    right: -5px !important;
+  }
+  
+  .floating-particle-medium {
+    left: -8px !important;
+  }
+  
+  .floating-formula {
+    opacity: 0.1;
+    font-size: 0.5em;
+  }
+  
+  /* Ensure formulas don't interfere with content */
+  .floating-formula-small {
+    left: -10px !important;
+    font-size: 0.4em;
+  }
+  
+  .floating-formula-large {
+    right: -15px !important;
+    font-size: 0.6em;
+  }
+  
+  /* Enhanced card centering for mobile */
+  .hero-card {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Small mobile devices - Minimal presence */
+@media (max-width: 480px) {
+  .floating-icon,
+  .floating-screen,
+  .floating-formula,
+  .floating-pattern {
+    opacity: 0.05;
+    transform: scale(0.2) !important;
+    pointer-events: none;
+  }
+  
+  /* Hide complex elements entirely on very small screens */
+  .floating-screen {
+    display: none;
+  }
+  
+  .floating-particle {
+    display: none;
+  }
+  
+  .hero-card {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* Galaxy and Space Animations */
+@keyframes galaxyRotate {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.1); }
+}
+
+@keyframes nebulaFloat {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.25; }
+  50% { transform: translateY(-30px) translateX(20px) scale(1.1); opacity: 0.4; }
+}
+
+@keyframes nebulaFloat2 {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.2; }
+  50% { transform: translateY(25px) translateX(-15px) scale(0.9); opacity: 0.35; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Orbital Animations */
+@keyframes orbitSlow {
+  0% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+  25% { transform: translateX(50px) translateY(-30px) rotate(90deg); }
+  50% { transform: translateX(0px) translateY(-60px) rotate(180deg); }
+  75% { transform: translateX(-50px) translateY(-30px) rotate(270deg); }
+  100% { transform: translateX(0px) translateY(0px) rotate(360deg); }
+}
+
+@keyframes orbitMedium {
+  0% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+  25% { transform: translateX(-40px) translateY(25px) rotate(90deg); }
+  50% { transform: translateX(0px) translateY(50px) rotate(180deg); }
+  75% { transform: translateX(40px) translateY(25px) rotate(270deg); }
+  100% { transform: translateX(0px) translateY(0px) rotate(360deg); }
+}
+
+@keyframes orbitFast {
+  0% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+  25% { transform: translateX(30px) translateY(-20px) rotate(90deg); }
+  50% { transform: translateX(0px) translateY(-40px) rotate(180deg); }
+  75% { transform: translateX(-30px) translateY(-20px) rotate(270deg); }
+  100% { transform: translateX(0px) translateY(0px) rotate(360deg); }
+}
+
+/* Zero Gravity Animations */
+@keyframes zeroGravity1 {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  25% { transform: translateY(-40px) translateX(20px) rotate(45deg); }
+  50% { transform: translateY(-20px) translateX(-30px) rotate(90deg); }
+  75% { transform: translateY(-60px) translateX(10px) rotate(135deg); }
+}
+
+@keyframes zeroGravity2 {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  33% { transform: translateY(30px) translateX(-25px) rotate(60deg); }
+  66% { transform: translateY(-35px) translateX(15px) rotate(120deg); }
+}
+
+@keyframes zeroGravity3 {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) translateX(35px) rotate(180deg); }
+}
+
+/* Holographic Animations */
+@keyframes holoFloat1 {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); opacity: 0.7; }
+  25% { transform: translateY(-15px) rotateX(5deg) rotateY(10deg); opacity: 1; }
+  50% { transform: translateY(-10px) rotateX(-3deg) rotateY(-5deg); opacity: 0.8; }
+  75% { transform: translateY(-20px) rotateX(2deg) rotateY(8deg); opacity: 0.9; }
+}
+
+@keyframes holoFloat2 {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); opacity: 0.6; }
+  50% { transform: translateY(-18px) rotateX(-4deg) rotateY(12deg); opacity: 0.95; }
+}
+
+/* Formula Animations */
+@keyframes formulaFloat1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+  25% { transform: translateY(-12px) rotate(2deg); opacity: 0.7; }
+  50% { transform: translateY(-8px) rotate(-1deg); opacity: 0.5; }
+  75% { transform: translateY(-15px) rotate(3deg); opacity: 0.8; }
+}
+
+@keyframes formulaFloat2 {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-20px) scale(1.1); opacity: 0.8; }
+}
+
+@keyframes formulaFloat3 {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.45; }
+  50% { transform: translateY(-10px) translateX(8px); opacity: 0.75; }
+}
+
+/* Particle Animations */
+@keyframes particleDrift {
+  0% { transform: translateX(-50px) translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateX(50px) translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Feature Specific Animations */
+@keyframes featureFloat1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(1deg); }
+  50% { transform: translateY(-4px) rotate(-0.5deg); }
+  75% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes featureFloat2 {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  33% { transform: translateY(-6px) translateX(2px) rotate(-1deg); }
+  66% { transform: translateY(-10px) translateX(-3px) rotate(1deg); }
+}
+
+@keyframes featureFloat3 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05); }
+}
+
+@keyframes featureFloat4 {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.25; }
+  50% { transform: translateY(-18px) scale(1.3); opacity: 0.4; }
+}
+
+@keyframes featureFloat5 {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-12px) scale(0.8); opacity: 0.5; }
+}
+
+@keyframes featureFloat6 {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.2; }
+  50% { transform: translateY(-20px) scale(1.4); opacity: 0.35; }
+}
+
+@keyframes featureRotate1 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes featureRotate2 {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}

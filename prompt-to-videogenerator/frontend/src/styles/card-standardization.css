@@ -1,0 +1,591 @@
+/* 
+==============================================
+UNIFIED CARD STANDARDIZATION SYSTEM
+==============================================
+Consistent styling for all card components across the platform
+*/
+
+/* ===== GLOBAL VARIABLES ===== */
+:root {
+  /* Standard Background Colors */
+  --bg-primary: transparent;     /* Transparent to show galaxy background */
+  --bg-card: #e3e2e2;           /* Clean white background for all cards */
+  --bg-card-hover: #e3e2e2;     /* Subtle hover state for cards */
+  
+  /* Standard Spacing */
+  --spacing-card-margin: 24px;  /* 24px margins on all sides */
+  --spacing-card-padding: 24px; /* 24px internal padding - updated for consistency */
+  --spacing-section-gap: 24px;  /* 24px gap between sections */
+  --spacing-content-gap: 16px;  /* 16px gap for content elements */
+  
+  /* Standard Card Properties */
+  --card-border-radius: 12px;   /* 12px border radius for all cards */
+  --card-standard-width: 896px; /* Standardized card width (max-w-4xl equivalent) - ALL CARDS USE THIS WIDTH */
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Clean subtle drop shadow */
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15); /* Enhanced hover shadow */
+  
+  /* Typography Colors */
+  --text-primary: #000000;      /* Primary black text for headings */
+  --text-secondary: #1F2937;    /* Dark gray for primary content */
+  --text-muted: #6B7280;        /* Medium gray for secondary/helper text */
+  --text-light: #9CA3AF;        /* Light gray for subtle text */
+  
+  /* Typography Weights */
+  --font-weight-heading: 600;   /* Semi-bold for headings */
+  --font-weight-body: 400;      /* Regular for body text */
+  
+  /* Standard Border and Focus States */
+  --card-border: 1px solid #E5E7EB;
+  --card-border-hover: 1px solid #D1D5DB;
+  --card-focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ===== MAIN CONTENT AREA STANDARDIZATION ===== */
+.platform-container {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0e1b3c 75%, #0a0e27 100%);
+  position: relative;
+}
+
+.platform-section {
+  width: 100%;
+  background: transparent;
+  padding: var(--spacing-card-margin);
+  position: relative;
+}
+
+/* ===== UNIFIED CARD CONTAINER SYSTEM ===== */
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--card-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-card-margin);
+  gap: var(--spacing-section-gap);
+}
+
+.card-grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-section-gap);
+  width: 100%;
+  max-width: var(--card-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-card-margin);
+  justify-items: center;
+}
+
+/* Responsive grid layouts */
+@media (min-width: 768px) {
+  .card-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card-grid-container.three-column {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid-container.four-column {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== STANDARD CARD COMPONENTS ===== */
+
+/* Base Card Styling - ALL CARDS INHERIT THIS STANDARD WIDTH */
+.standard-card {
+  background-color: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  padding: var(--spacing-card-padding);
+  width: 100%;
+  max-width: var(--card-standard-width); /* 896px - matches Quick Start Examples cards */
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  margin: 0 auto; /* Ensures perfect center alignment */
+}
+
+/* 
+CARD WIDTH STANDARDIZATION:
+- Hero cards (What would you like to teach today?)
+- Feature cards 
+- Configuration cards (Customize Your Video page)
+- Generation control cards
+- Testimonial cards
+- Stats cards
+ALL use the same width: var(--card-standard-width) = 896px
+This ensures visual consistency across the entire platform
+*/
+
+.standard-card:hover {
+  background-color: var(--bg-card-hover);
+  border: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.standard-card:focus-within {
+  box-shadow: var(--card-focus-ring), var(--card-shadow-hover);
+}
+
+/* Card Variants */
+.standard-card.primary-card {
+  border-left: 4px solid #3B82F6;
+}
+
+.standard-card.success-card {
+  border-left: 4px solid #10B981;
+}
+
+.standard-card.warning-card {
+  border-left: 4px solid #F59E0B;
+}
+
+.standard-card.interactive-card {
+  cursor: pointer;
+}
+
+.standard-card.interactive-card:active {
+  transform: translateY(0);
+  box-shadow: var(--card-shadow);
+}
+
+/* ===== CONTENT ALIGNMENT SYSTEM ===== */
+
+/* Header Alignment - Always Center */
+.card-header {
+  text-align: center;
+  margin-bottom: var(--spacing-content-gap);
+  padding-bottom: var(--spacing-content-gap);
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.card-header h1,
+.card-header h2,
+.card-header h3,
+.card-header h4,
+.card-header h5,
+.card-header h6 {
+  margin: 0;
+  text-align: center;
+  color: var(--text-primary);
+  font-weight: var(--font-weight-heading);
+}
+
+/* Body Content - Left Aligned */
+.card-body {
+  text-align: left;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: var(--font-weight-body);
+}
+
+.card-body p {
+  margin: 0 0 var(--spacing-content-gap) 0;
+  color: var(--text-secondary);
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.card-body label {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-heading);
+}
+
+.card-body .text-muted,
+.card-body .helper-text,
+.card-body small {
+  color: var(--text-muted);
+  font-weight: var(--font-weight-body);
+}
+
+/* Footer/Actions - Center Aligned */
+.card-footer {
+  text-align: center;
+  margin-top: var(--spacing-content-gap);
+  padding-top: var(--spacing-content-gap);
+  border-top: 1px solid #F3F4F6;
+}
+
+/* ===== RESPONSIVE CARD SYSTEM ===== */
+
+/* Responsive Width Management for All Standard Cards */
+/* Mobile First Approach - Width adjustments ensure cards remain readable */
+@media (max-width: 640px) {
+  .standard-card {
+    padding: 20px;
+    margin: 16px;
+    max-width: 95%; /* Slightly narrower on small screens for readability */
+  }
+  
+  .card-container,
+  .card-grid-container {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .platform-section {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .standard-card {
+    padding: 28px;
+    max-width: var(--card-standard-width); /* Full standard width on tablets */
+  }
+  
+  .card-container,
+  .card-grid-container {
+    padding: 20px;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .standard-card {
+    padding: var(--spacing-card-padding);
+    max-width: var(--card-standard-width); /* Full standard width on desktop */
+  }
+  
+  .card-container,
+  .card-grid-container {
+    padding: var(--spacing-card-margin);
+    gap: var(--spacing-section-gap);
+  }
+}
+
+/* ===== SPECIALIZED CARD TYPES ===== */
+
+/* Clean White Card - Professional appearance */
+.white-card {
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.white-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.white-card .card-header {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.white-card .card-body {
+  color: var(--text-secondary);
+  background: var(--bg-card);
+}
+
+/* Hero Card - Main feature card */
+.hero-card {
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  text-align: center;
+  /* Inherits max-width from .standard-card */
+}
+
+.hero-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.hero-card .card-header,
+.hero-card .card-body,
+.hero-card .card-footer {
+  text-align: center;
+}
+
+.hero-card .card-header h1,
+.hero-card .card-header h2 {
+  color: var(--text-primary);
+}
+
+/* Feature Cards */
+.feature-card {
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+  /* Inherits max-width from .standard-card */
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3B82F6, #8B5CF6, #06B6D4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.feature-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card .card-body {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+/* Stats Cards */
+.stats-card {
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  /* Inherits max-width from .standard-card */
+}
+
+.stats-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  z-index: 1;
+}
+
+.stats-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.stats-card:hover::after {
+  transform: translateX(100%);
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+  /* Inherits max-width from .standard-card */
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.testimonial-card .card-body {
+  text-align: center;
+  font-style: italic;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.testimonial-card .card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg-card);
+}
+
+/* Configuration Cards */
+.config-card {
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  /* Inherits max-width from .standard-card */
+}
+
+.config-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.config-card.expanded {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), var(--card-shadow-hover);
+}
+
+.config-card .card-body {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+/* Removed reduced width rules - all cards now use standard width */
+
+/* ===== UTILITY CLASSES ===== */
+
+/* Spacing Utilities */
+.spacing-tight { gap: 12px !important; }
+.spacing-normal { gap: var(--spacing-content-gap) !important; }
+.spacing-loose { gap: var(--spacing-section-gap) !important; }
+
+/* Width Constraints */
+.card-narrow { max-width: 400px; }
+.card-medium { max-width: 600px; }
+.card-wide { max-width: 800px; }
+.card-full { max-width: var(--card-max-width); }
+
+/* Text Alignment Override */
+.text-center-all * { text-align: center !important; }
+.text-left-all * { text-align: left !important; }
+
+/* ===== ACCESSIBILITY ENHANCEMENTS ===== */
+
+/* Enhanced Accessibility for White Cards */
+.white-card h1,
+.white-card h2,
+.white-card h3,
+.white-card h4,
+.white-card h5,
+.white-card h6 {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-heading);
+}
+
+.white-card p,
+.white-card span,
+.white-card div {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-body);
+}
+
+.white-card label {
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-heading);
+}
+
+.white-card .text-muted,
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* WCAG AAA Contrast Compliance */
+.standard-card .text-high-contrast {
+  color: #000000;
+  font-weight: 600;
+}
+
+.standard-card .text-medium-contrast {
+  color: #1F2937;
+  font-weight: 400;
+}
+
+.standard-card .text-low-contrast {
+  color: #6B7280;
+  font-weight: 400;
+}
+
+/* Focus Management */
+.standard-card:focus {
+  outline: none;
+  box-shadow: var(--card-focus-ring);
+}
+
+.white-card:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3), var(--card-shadow-hover);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .standard-card {
+    border: 2px solid #000;
+    box-shadow: none;
+  }
+  
+  .standard-card:hover {
+    border: 2px solid #0066CC;
+  }
+  
+  .white-card {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+  }
+  
+  .white-card h1,
+  .white-card h2,
+  .white-card h3,
+  .white-card h4,
+  .white-card h5,
+  .white-card h6 {
+    color: #000000;
+    font-weight: 700;
+  }
+  
+  .white-card p,
+  .white-card span,
+  .white-card div {
+    color: #000000;
+    font-weight: 500;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .standard-card,
+  .standard-card:hover {
+    transition: none;
+    transform: none;
+  }
+  
+  .stats-card::after {
+    transition: none;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .standard-card {
+    box-shadow: none;
+    border: 1px solid #000;
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+  
+  .platform-section {
+    background: white !important;
+  }
+}

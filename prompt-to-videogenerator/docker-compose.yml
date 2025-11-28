@@ -1,0 +1,84 @@
+
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+      - PYTHONUNBUFFERED=1
+      - FLASK_ENV=production
+    volumes:
+      - shared-videos:/app/educational_videos_output
+      - shared-assets:/app/background-music
+      - shared-voices:/app/voice-library
+      - shared-temp:/app/temp_logos
+      - ./backend:/app
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  shared-videos:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./backend/educational_videos_output
+  shared-assets:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./backend/background-music
+  shared-voices:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./backend/voice-library
+  shared-temp:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./backend/temp_logos
+
+networks:
+  app-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
